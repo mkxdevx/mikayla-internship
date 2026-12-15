@@ -25,8 +25,8 @@ const HotCollections = () => {
           `https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections`,
         );
         setNftData(response.data);
-      } catch (err) {
-        console.log(err);
+      } catch (error) {
+        console.error('Could not load collections:', error)
       } finally {
         setIsLoading(false);
       }
@@ -53,19 +53,18 @@ const HotCollections = () => {
           <div className="slider-wrapper">
             <button
               onClick={() => instanceRef.current?.prev()}
-              className="left-button"
+              className="carousel-btn carousel-btn-left"
               disabled={!isSliderReady || isLoading}
-            >
-              Left
+            >{'<'}
             </button>
             <button
               onClick={() => {
                 instanceRef.current?.next();
               }}
-              className="right-button"
+              className="carousel-btn carousel-btn-right"
               disabled={!isSliderReady || isLoading}
             >
-              Right
+              {'>'}
             </button>
             <div ref={sliderRef} className="keen-slider">
               {nftData.map((collection) => (
