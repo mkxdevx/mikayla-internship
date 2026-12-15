@@ -1,12 +1,21 @@
+import React from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import "keen-slider/keen-slider.min.css";
+import { useKeenSlider } from "keen-slider/react";
 
 const HotCollections = () => {
-  const [nftData, setNftData] = useState();
-  const [isLoading, setIsLoading] = useState(false);
+  const [nftData, setNftData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSliderReady, setIsSliderReady] = useState(false);
+  const [sliderRef, instanceRef] = useKeenSlider({
+    loop: true,
+    slides: {
+      perView: 4,
+    },
+    created: () => setIsSliderReady(true),
+  });
 
   useEffect(() => {
     setIsLoading(true);
@@ -25,7 +34,11 @@ const HotCollections = () => {
     fetchCollections();
   }, []);
 
-  console.log(nftData);
+  useEffect(() => {
+    if (isSliderReady && nftData.length > 0) {
+      instanceRef.current?.update();
+    }
+  }, [nftData, isSliderReady, instanceRef]);
 
   return (
     <section id="section-collections" className="no-bottom">
@@ -37,30 +50,60 @@ const HotCollections = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          {nftData &&
-            nftData.map((collection) => (
-              <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={collection.id}>
-                <div className="nft_coll">
-                  <div className="nft_wrap">
-                    <Link to={`/item-details/${collection.nftId}`}>
-                      <img src={collection.nftImage} className="lazy img-fluid" alt="" />
-                    </Link>
-                  </div>
-                  <div className="nft_coll_pp">
-                    <Link to={`/author/${collection.authorId}`}>
-                      <img className="lazy pp-coll" src={collection.authorImage} alt="" />
-                    </Link>
-                    <i className="fa fa-check"></i>
-                  </div>
-                  <div className="nft_coll_info">
-                    <Link to="/explore">
-                      <h4>{collection.title}</h4>
-                    </Link>
-                    <span>ERC-{collection.code}</span>
+          <div className="slider-wrapper">
+            <button
+              onClick={() => instanceRef.current?.prev()}
+              className="left-button"
+              disabled={!isSliderReady || isLoading}
+            >
+              Left
+            </button>
+            <button
+              onClick={() => {
+                instanceRef.current?.next();
+              }}
+              className="right-button"
+              disabled={!isSliderReady || isLoading}
+            >
+              Right
+            </button>
+            <div ref={sliderRef} className="keen-slider">
+              {nftData.map((collection) => (
+                <div
+                  className="col-lg-3 col-md-6 col-sm-6 col-xs-12 keen-slider__slide"
+                  key={collection.id}
+                >
+                  <div className="nft_coll">
+                    <div className="nft_wrap">
+                      <Link to={`/item-details/${collection.nftId}`}>
+                        <img
+                          src={collection.nftImage}
+                          className="lazy img-fluid"
+                          alt=""
+                        />
+                      </Link>
+                    </div>
+                    <div className="nft_coll_pp">
+                      <Link to={`/author/${collection.authorId}`}>
+                        <img
+                          className="lazy pp-coll"
+                          src={collection.authorImage}
+                          alt=""
+                        />
+                      </Link>
+                      <i className="fa fa-check"></i>
+                    </div>
+                    <div className="nft_coll_info">
+                      <Link to="/explore">
+                        <h4>{collection.title}</h4>
+                      </Link>
+                      <span>ERC-{collection.code}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
