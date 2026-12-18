@@ -4,6 +4,8 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import "keen-slider/keen-slider.min.css";
 import { useKeenSlider } from "keen-slider/react";
+import Skeleton from "../UI/Skeleton";
+import HotCollectionsSkeleton from "../UI/HotCollections/Skeleton";
 
 const HotCollections = () => {
   const [nftData, setNftData] = useState([]);
@@ -25,7 +27,7 @@ const HotCollections = () => {
           perView: 2,
         },
       },
-      "(max-width: 768px)": {
+      "(max-width: 575px)": {
         slides: {
           perView: 1,
         },
@@ -84,42 +86,46 @@ const HotCollections = () => {
             >
               {">"}
             </button>
-            <div ref={sliderRef} className="keen-slider">
-              {nftData.map((collection) => (
-                <div
-                  className="col-lg-3 col-md-6 col-sm-6 col-xs-12 keen-slider__slide"
-                  key={collection.id}
-                >
-                  <div className="nft_coll">
-                    <div className="nft_wrap">
-                      <Link to={`/item-details/${collection.nftId}`}>
-                        <img
-                          src={collection.nftImage}
-                          className="lazy img-fluid"
-                          alt=""
-                        />
-                      </Link>
-                    </div>
-                    <div className="nft_coll_pp">
-                      <Link to={`/author/${collection.authorId}`}>
-                        <img
-                          className="lazy pp-coll"
-                          src={collection.authorImage}
-                          alt=""
-                        />
-                      </Link>
-                      <i className="fa fa-check"></i>
-                    </div>
-                    <div className="nft_coll_info">
-                      <Link to="/explore">
-                        <h4>{collection.title}</h4>
-                      </Link>
-                      <span>ERC-{collection.code}</span>
+            {isLoading ? (
+                <HotCollectionsSkeleton />
+            ) : (
+              <div ref={sliderRef} className="keen-slider">
+                {nftData.map((collection) => (
+                  <div
+                    className="col-lg-3 col-md-6 col-sm-6 col-xs-12 keen-slider__slide"
+                    key={collection.id}
+                  >
+                    <div className="nft_coll">
+                      <div className="nft_wrap">
+                        <Link to={`/item-details/${collection.nftId}`}>
+                          <img
+                            src={collection.nftImage}
+                            className="lazy img-fluid"
+                            alt=""
+                          />
+                        </Link>
+                      </div>
+                      <div className="nft_coll_pp">
+                        <Link to={`/author/${collection.authorId}`}>
+                          <img
+                            className="lazy pp-coll"
+                            src={collection.authorImage}
+                            alt=""
+                          />
+                        </Link>
+                        <i className="fa fa-check"></i>
+                      </div>
+                      <div className="nft_coll_info">
+                        <Link to="/explore">
+                          <h4>{collection.title}</h4>
+                        </Link>
+                        <span>ERC-{collection.code}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -16753,3 +16753,19 @@ img {
   right: 8px;
 }
 
+/* Hot Collection Skeleton */
+
+.flex_column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flex_column > .skeleton-box {
+  margin-bottom: 8px;
+}
+
+.skeleton_layout {
+  display: flex;
+  overflow-y: hidden;
+}
