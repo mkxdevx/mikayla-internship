@@ -14,6 +14,23 @@ const HotCollections = () => {
     slides: {
       perView: 4,
     },
+    breakpoints: {
+      "(max-width: 1110px)": {
+        slides: {
+          perView: 3,
+        },
+      },
+      "(max-width: 980px)": {
+        slides: {
+          perView: 2,
+        },
+      },
+      "(max-width: 768px)": {
+        slides: {
+          perView: 1,
+        },
+      },
+    },
     created: () => setIsSliderReady(true),
   });
 
@@ -26,7 +43,7 @@ const HotCollections = () => {
         );
         setNftData(response.data);
       } catch (error) {
-        console.error('Could not load collections:', error)
+        console.error("Could not load collections:", error);
       } finally {
         setIsLoading(false);
       }
@@ -55,7 +72,8 @@ const HotCollections = () => {
               onClick={() => instanceRef.current?.prev()}
               className="carousel-btn carousel-btn-left"
               disabled={!isSliderReady || isLoading}
-            >{'<'}
+            >
+              {"<"}
             </button>
             <button
               onClick={() => {
@@ -64,7 +82,7 @@ const HotCollections = () => {
               className="carousel-btn carousel-btn-right"
               disabled={!isSliderReady || isLoading}
             >
-              {'>'}
+              {">"}
             </button>
             <div ref={sliderRef} className="keen-slider">
               {nftData.map((collection) => (
