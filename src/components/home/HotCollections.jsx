@@ -87,7 +87,7 @@ const HotCollections = () => {
               {">"}
             </button>
             {isLoading ? (
-                <HotCollectionsSkeleton />
+              <HotCollectionsSkeleton />
             ) : (
               <div ref={sliderRef} className="keen-slider">
                 {nftData.map((collection) => (
